@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+
+{% block title %}Student Dashboard{% endblock %}
+
+{% block content %}
+<h2 style="color: #2c3e50; margin-bottom: 30px;">Welcome, {{ student.user.get_full_name }}!</h2>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <h3>{{ total_days }}</h3>
+        <p>Total Days</p>
+    </div>
+    <div class="stat-card" style="background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);">
+        <h3>{{ present_days }}</h3>
+        <p>Present Days</p>
+    </div>
+    <div class="stat-card" style="background: linear-gradient(135deg, #ee0979 0%, #ff6a00 100%);">
+        <h3>{{ absent_days }}</h3>
+        <p>Absent Days</p>
+    </div>
+    <div class="stat-card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+        <h3>{{ attendance_percentage }}%</h3>
+        <p>Attendance Rate</p>
+    </div>
+</div>
+
+<div class="card">
+    <h3 style="color: #2c3e50; margin-bottom: 20px;">Student Information</h3>
+    <table style="margin-top: 0;">
+        <tr>
+            <td style="font-weight: 600;">Roll Number:</td>
+            <td>{{ student.roll_number }}</td>
+        </tr>
+        <tr>
+            <td style="font-weight: 600;">Name:</td>
+            <td>{{ student.user.get_full_name }}</td>
+        </tr>
+        <tr>
+            <td style="font-weight: 600;">Class:</td>
+            <td>{{ student.class_name }}</td>
+        </tr>
+        <tr>
+            <td style="font-weight: 600;">Section:</td>
+            <td>{{ student.section }}</td>
+        </tr>
+        <tr>
+            <td style="font-weight: 600;">Email:</td>
+            <td>{{ student.user.email }}</td>
+        </tr>
+        <tr>
+            <td style="font-weight: 600;">Phone:</td>
+            <td>{{ student.phone }}</td>
+        </tr>
+    </table>
+</div>
+
+<div class="card">
+    <h3 style="color: #2c3e50; margin-bottom: 20px;">Recent Attendance Records</h3>
+    {% if recent_attendance %}
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Remarks</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for attendance in recent_attendance %}
+            <tr>
+                <td>{{ attendance.date|date:"F d, Y" }}</td>
+                <td>
+                    {% if attendance.status == 'present' %}
+                        <span style="color: green; font-weight: 600;">✓ Present</span>
+                    {% elif attendance.status == 'absent' %}
+                        <span style="color: red; font-weight: 600;">✗ Absent</span>
+                    {% else %}
+                        <span style="color: orange; font-weight: 600;">⚠ Late</span>
+                    {% endif %}
+                </td>
+                <td>{{ attendance.remarks|default:"-" }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p style="text-align: center; color: #7f8c8d; padding: 20px;">No attendance records found.</p>
+    {% endif %}
+    
+    <div style="margin-top: 20px; text-align: center;">
+        <a href="{% url 'student_attendance_history' %}" class="btn">View Full Attendance History</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete Student{% endblock %}
+
+{% block content %}
+<div style="max-width: 500px; margin: 50px auto;">
+    <div class="card">
+        <h2 style="color: #dc3545; margin-bottom: 20px;">⚠️ Confirm Delete</h2>
+        
+        <p style="margin-bottom: 20px;">
+            Are you sure you want to delete the following student? This action cannot be undone.
+        </p>
+
+        <div style="background: #f8f9fa; padding: 15px; border-radius: 5px; margin-bottom: 20px;">
+            <p><strong>Roll Number:</strong> {{ student.roll_number }}</p>
+            <p><strong>Name:</strong> {{ student.user.get_full_name }}</p>
+            <p><strong>Class:</strong> {{ student.class_name }} - {{ student.section }}</p>
+            <p><strong>Email:</strong> {{ student.user.email }}</p>
+        </div>
+
+        <form method="post">
+            {% csrf_token %}
+            <div style="display: flex; gap: 10px;">
+                <button type="submit" class="btn btn-danger">Yes, Delete Student</button>
+                <a href="{% url 'student_list' %}" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
