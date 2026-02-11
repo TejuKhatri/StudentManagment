@@ -31,30 +31,14 @@
         <a href="{% url 'login' %}" class="btn" style="margin-right: 10px;">Login</a>
         <a href="{% url 'register' %}" class="btn btn-success">Register as Student</a>
     </div>
-    {% endif %}
-
-    <div style="margin-top: 60px; padding: 30px; background: #f8f9fa; border-radius: 10px;">
-        <h2 style="color: #2c3e50; margin-bottom: 20px;">Features</h2>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; text-align: left;">
-            <div>
-                <h3 style="color: #667eea;">For Students</h3>
-                <ul style="list-style: none; padding: 0;">
-                    <li>✓ View attendance records</li>
-                    <li>✓ Check attendance percentage</li>
-                    <li>✓ Monthly attendance summary</li>
-                    <li>✓ Easy login and access</li>
-                </ul>
-            </div>
-            <div>
-                <h3 style="color: #667eea;">For Admin</h3>
-                <ul style="list-style: none; padding: 0;">
-                    <li>✓ Manage student profiles</li>
-                    <li>✓ Mark daily attendance</li>
-                    <li>✓ Update attendance records</li>
-                    <li>✓ Generate reports</li>
-                </ul>
-            </div>
-        </div>
+    {% else %}
+    <div>
+        {% if user.is_staff %}
+            <a href="{% url 'admin_dashboard' %}" class="btn">Go to Admin Dashboard</a>
+        {% else %}
+            <a href="{% url 'student_dashboard' %}" class="btn">Go to My Dashboard</a>
+        {% endif %}
     </div>
+    {% endif %}
 </div>
 {% endblock %}
